@@ -3,29 +3,30 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0d1113">
-    <meta name="description" content="Simulate motion. Without motion. SignumLoop is developing compact, sensor-level hardware-in-the-loop testing for real devices and original firmware. Coming soon.">
+    <meta name="theme-color" content="#0b1011">
+    <meta name="description" content="Test real boards with simulated sensor readings over SPI, I²C or UART. SignumLoop lets you replay motion on the bench with your original firmware.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SignumLoop">
     <meta property="og:title" content="SignumLoop — Simulate motion. Without motion.">
-    <meta property="og:description" content="A new approach to sensor-level hardware-in-the-loop testing. Real hardware. Original firmware. Simulated worlds. Coming soon.">
-    <meta property="og:url" content="https://signumloop.ca/">
-    <meta property="og:image" content="https://signumloop.ca/assets/social-card.png">
+    <meta property="og:description" content="Simulate a hard stop, a run or a drone flight on your bench. Test how your board responds without changing its firmware.">
+    <meta property="og:url" content="https://www.signumloop.ca/">
+    <meta property="og:image" content="https://www.signumloop.ca/assets/social-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="https://signumloop.ca/">
+    <link rel="canonical" href="https://www.signumloop.ca/">
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./assets/styles.css">
     <link rel="stylesheet" href="./assets/use-cases.css">
     <script src="./assets/main.js" defer></script>
+    <script src="./assets/scenarios.js" defer></script>
     <title>SignumLoop — Simulate motion. Without motion.</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-shell">
-      <header class="site-header">
-        <a class="wordmark" href="./" aria-label="SignumLoop home">
+      <header class="site-header" id="top">
+        <a class="wordmark" href="#top" aria-label="SignumLoop home">
           <svg class="brand-symbol" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M15 7H9a5 5 0 0 0-5 5v16a5 5 0 0 0 5 5h6l10-26h6a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5h-6"/>
             <path d="M11 20h18"/>
@@ -33,37 +34,84 @@
           <span>Signum<span class="wordmark-light">Loop</span><span class="brand-period">.</span></span>
         </a>
         <nav class="header-nav" aria-label="Main navigation">
-          <a class="nav-link" href="#platform">The platform</a>
-          <a class="header-contact" href="mailto:admin@signumloop.com">Get in touch</a>
+          <a class="nav-link" href="#platform">How it works</a>
+          <a class="nav-link" href="#use-cases">Test scenarios</a>
+          <a class="header-contact" href="#contact">Get in touch
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+          </a>
         </nav>
       </header>
 
       <main id="main">
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <div class="launch-label"><span class="launch-indicator" aria-hidden="true"></span>Something new is in the loop</div>
+            <p class="eyebrow">
+              <svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10h6l4-8 6 16 5-12 3 4h6"/></svg>
+              Hardware-in-the-loop testing
+            </p>
             <h1 id="hero-title">Simulate motion.<br><span>Without motion.</span></h1>
-            <p class="hero-intro">Real hardware. Original firmware.<br>A world of possibilities.</p>
-            <p class="hero-description">We’re building a new approach to hardware-in-the-loop testing. Bring simulated real-world conditions to your device’s sensor interface, and put your embedded systems to the test.</p>
+            <p class="hero-description">SignumLoop feeds simulated motion data into your board’s sensor ports. Run repeatable tests on the bench without changing your firmware.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="mailto:admin@signumloop.com?subject=Hello%20SignumLoop">Let’s talk
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3 5 7 5 7-5"/></svg>
+              <a class="button button-primary" href="#use-cases">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5 16 10 5 16.5Z"/></svg>
+                See it in action
               </a>
-              <span class="coming-soon">Platform coming soon</span>
+              <a class="how-link" href="#platform">How it works
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6"/></svg>
+              </a>
             </div>
           </div>
 
-          <figure class="signal-figure" aria-labelledby="signal-caption">
-            <figcaption id="signal-caption">The hardware-in-the-loop test cycle</figcaption>
-            <button class="motion-toggle" type="button" aria-label="Pause diagram animation" title="Pause diagram animation" hidden>
-              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
-                <path class="pause-glyph" d="M4 3h2.5v10H4zM9.5 3H12v10H9.5z"/>
-                <path class="play-glyph" d="m4 2.5 9 5.5-9 5.5z"/>
-              </svg>
-            </button>
+          <figure class="product" id="hardware" aria-label="SignumLoop hardware">
+            <div class="product-stage">
+              <img class="product-image" src="./assets/kraken-ip-ethernet-perspective.webp" width="1600" height="1067" fetchpriority="high"
+                alt="Kraken IP sensor emulator with Ethernet and USB-C ports">
+              <img class="product-image" src="./assets/prism-rev2-usb-perspective.webp" width="1600" height="1067" fetchpriority="low"
+                alt="Prism sensor emulator with its USB-C connection" aria-hidden="true">
+              <img class="product-image" src="./assets/prism-rev2-sensor-perspective.webp" width="1600" height="1067" fetchpriority="low"
+                alt="Prism sensor interface with separate SPI, I²C and UART connectors" aria-hidden="true">
+            </div>
+            <figcaption class="product-caption">
+              <div class="product-names" aria-live="polite" aria-atomic="true">
+                <span><strong>Kraken IP</strong>Ethernet &amp; USB-C</span>
+                <span hidden><strong>Prism</strong>USB-C</span>
+                <span hidden><strong>Prism</strong>SPI, I²C &amp; UART</span>
+              </div>
+              <div class="product-controls" hidden>
+                <button type="button" class="view-prev" aria-label="Previous hardware view">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+                </button>
+                <button type="button" class="view-next" aria-label="Next hardware view">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+                </button>
+              </div>
+              <noscript><a href="./assets/prism-rev2-usb-perspective.webp">Prism</a> · <a href="./assets/prism-rev2-sensor-perspective.webp">Sensor ports</a></noscript>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="platform-section" id="platform" aria-labelledby="platform-title">
+          <div class="platform-copy">
+            <h2 class="section-title" id="platform-title">How it works</h2>
+            <ol class="steps" role="list">
+              <li>
+                <h3>Simulate motion</h3>
+                <p>Replay recorded motion or create a new scenario on your computer.</p>
+              </li>
+              <li>
+                <h3>Emulate the sensors</h3>
+                <p>Connect Kraken IP or Prism in place of your sensors. Your board reads the data over SPI, I²C or UART.</p>
+              </li>
+              <li>
+                <h3>Close the loop <span>Optional</span></h3>
+                <p>ActuSens sends your board’s commands back to the simulator, where they change the next sensor readings.</p>
+              </li>
+            </ol>
+          </div>
+          <figure class="signal-figure" aria-label="Hardware-in-the-loop signal path">
             <div class="loop-envelope">
               <div class="loop-supervisor">AI test supervision</div>
-              <ol class="loop-stages" role="list" aria-label="Signal path, in order">
+              <ol class="loop-stages" id="signal-path" role="list" aria-label="Signal path, in order">
                 <li class="loop-stage stage-engine">
                   <div class="stage-icons">
                     <svg viewBox="0 0 40 32" aria-hidden="true" focusable="false">
@@ -98,7 +146,7 @@
                     </svg>
                   </div>
                   <strong>Simulation engine</strong>
-                  <span>Host physics model</span>
+                  <span>Motion model</span>
                   <i class="loop-arrow" aria-hidden="true">
                     <svg class="flow-wire" focusable="false">
                       <defs>
@@ -122,8 +170,8 @@
                     <img class="pcb-icon" src="./assets/signumloop-pcb.webp" width="192" height="104" alt="">
                   </div>
                   <strong>Sensor emulator</strong>
-                  <span>SignumLoop hardware</span>
-                  <ul class="sensor-interfaces" role="list" aria-label="Sensor interfaces to the customer board">
+                  <span>Kraken IP or Prism</span>
+                  <ul class="sensor-interfaces" role="list" aria-label="Sensor interfaces to your board">
                     <li>SPI</li>
                     <li>I²C</li>
                     <li>UART</li>
@@ -141,7 +189,7 @@
                     <path d="M13 10h11v11H13zM7 12h6m-6 6h6m11-6h5l3-3m-8 10h7m-14 2v4"/>
                     <circle cx="32" cy="23" r="1"/>
                   </svg>
-                  <strong>Customer board</strong>
+                  <strong>Your board</strong>
                   <span>Original firmware</span>
                   <i class="loop-arrow" aria-hidden="true">
                     <svg class="flow-wire" focusable="false">
@@ -161,7 +209,7 @@
                     <img class="pcb-icon" src="./assets/signumloop-pcb.webp" width="192" height="104" alt="">
                   </div>
                   <strong>Actuator capture</strong>
-                  <span>SignumLoop hardware</span>
+                  <span>ActuSens</span>
                   <i class="loop-arrow" aria-hidden="true">
                     <svg class="flow-wire" focusable="false">
                       <line x1="50%" x2="50%" y1="100%" marker-end="url(#loop-tip)"/>
@@ -171,259 +219,150 @@
                 </li>
               </ol>
             </div>
-            <p class="loop-note">Your board reads multiple simulated sensors through the emulator. The capture hardware sends your board’s actuator commands back to the simulation.</p>
+            <figcaption class="diagram-controls" hidden>
+              <button class="feedback-toggle" type="button" role="switch" aria-checked="true" aria-controls="signal-path">
+                <span aria-hidden="true"></span>Show actuator feedback
+              </button>
+              <button class="motion-toggle" type="button" aria-label="Pause diagram animation" title="Pause diagram animation" hidden>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path class="pause-glyph" d="M4 3h2.5v10H4zM9.5 3H12v10H9.5z"/>
+                  <path class="play-glyph" d="m4 2.5 9 5.5-9 5.5z"/>
+                </svg>
+              </button>
+            </figcaption>
           </figure>
         </section>
 
-        <section class="platform-section" id="platform" aria-labelledby="platform-title">
-          <div class="platform-heading"><p class="eyebrow">THE IDEA IS SIMPLE</p><h2 class="section-title" id="platform-title">Test the extraordinary.<br>Keep your hardware grounded.</h2></div>
-          <div class="principles">
-            <article class="principle"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="7" y="7" width="14" height="14" rx="2"/><path d="M10 2v5m8-5v5m-8 14v5m8-5v5M2 10h5m-5 8h5m14-8h5m-5 8h5m-15-7h6v6h-6Z"/></svg><h3>At the sensor interface.</h3><p>Simulated conditions meet your device where its sensors connect.</p></article>
-            <article class="principle"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="m10 7-7 7 7 7m8-14 7 7-7 7M16 3l-4 22"/></svg><h3>Your firmware. Unchanged.</h3><p>Exercise the code you actually deploy, running on your real hardware.</p></article>
-            <article class="principle"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M24 12a10 10 0 0 0-17-5L3 11m0-8v8h8m-7 5a10 10 0 0 0 17 5l4-4m0 8v-8h-8"/></svg><h3>More scenarios. On repeat.</h3><p>Explore motion, environmental changes and edge cases in a virtual world.</p></article>
-          </div>
-        </section>
-
         <section class="use-cases" id="use-cases" aria-labelledby="use-cases-title">
-          <div class="use-cases-heading">
-            <h2 class="section-title" id="use-cases-title">Motion scenarios, tested at rest</h2>
-            <button class="case-playback" type="button" aria-controls="case-gallery" hidden>
-              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path class="pause-glyph" d="M4 3h2.5v10H4zM9.5 3H12v10H9.5z"/>
-                <path class="play-glyph" d="m4 2.5 9 5.5-9 5.5z"/>
-              </svg>
-              <span>Pause animations</span>
-            </button>
-          </div>
-          <div class="case-gallery" id="case-gallery">
+          <h2 class="section-title" id="use-cases-title">Motion scenarios, tested at rest</h2>
+
+          <div class="case-gallery">
             <article class="use-case" aria-labelledby="braking-title">
-              <div class="case-art">
-                <svg class="case-visual case-visual--auto" viewBox="0 0 320 150" role="img" aria-labelledby="case-auto-title">
-                  <title id="case-auto-title">A car brakes and the magnitude of longitudinal acceleration rises, peaks, then returns to baseline.</title>
-                  <defs>
-                    <linearGradient id="case-car-paint" x2="0" y2="1" gradientUnits="objectBoundingBox">
-                      <stop stop-color="#b1c6b7"/><stop offset=".45" stop-color="#809e8f"/>
-                      <stop offset=".57" stop-color="#617e70"/><stop offset="1" stop-color="#344d42"/>
-                    </linearGradient>
-                    <g id="case-car-wheel">
-                      <circle r="9.1" fill="#0e1515" stroke="#798b81" stroke-width="1"/>
-                      <circle r="5.75" fill="#22312e" stroke="#bccbc2" stroke-width="1.1"/>
-                      <g stroke="#b1beb7" stroke-width="1.4">
-                        <path d="M0 0 .9-4.6M0 0 4.7-.6M0 0 2 4.3M0 0-3.5 3.2M0 0-4.1-2.3"/>
-                      </g>
-                      <circle r="1.45" fill="#849a8f"/>
-                    </g>
-                    <path id="case-brake-trace" d="M0 0h44l8-1 5-8 6-30 3-5h8l4 4 10 32 6 5 11 3h50"/>
-                    <clipPath id="case-auto-window"><rect class="case-trace-window" x="0" y="-58" width="155" height="64"/></clipPath>
-                    <clipPath id="case-road-window"><rect x="5" y="107" width="129" height="8"/></clipPath>
-                  </defs>
-                  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 103.5h129" stroke="#485a50"/>
-                    <g clip-path="url(#case-road-window)" stroke="#53645c">
-                      <path class="case-road-marks" d="M-17 111h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8"/>
-                    </g>
-                    <g class="case-car">
-                      <ellipse cx="65" cy="102" rx="56" ry="1.8" fill="#0b1210"/>
-                      <path d="M14 90h101l-4 5H18z" fill="#15211c"/>
-                      <g class="case-car-body">
-                        <path d="M6 87 8 77q1-2 7-3l9-1 14-8q10-6 22-6h7q9 0 16 5l14 10 16 2q9 1 12 6l1 5-2 5-13 2q0-11-11-11t-11 11H40q0-11-11-11T18 94l-9-2q-3-1-3-5Z" fill="url(#case-car-paint)" stroke="#adbdaf" stroke-width="1.05"/>
-                        <path d="M26 74q9-5 16-9 8-4 19-4h5q7 0 14 4l12 9q-29 2-66 0Z" fill="#213831" stroke="#718b7c" stroke-width=".8"/>
-                        <path d="M30 73q10-6 15-8l-4 8Zm32-11h4q7 0 13 4l9 7H61Z" fill="#47635a"/>
-                        <path d="m59 62-2 12" stroke="#14251e" stroke-width="2.4"/>
-                        <path d="M13 80q31-1 53-2t49 0" stroke="#c4d3c4" stroke-width=".85"/>
-                        <path d="m59 76-1 12 3 2h19m-40 1 44-1" stroke="#3d564b" stroke-width=".85"/>
-                        <path d="M49 80h4m20-1h4" stroke="#3a5146" stroke-width="1.25"/>
-                        <path d="m88 73 2-2 4 1-1 2h-4Z" fill="#7e9988" stroke="#3a5146" stroke-width=".7"/>
-                        <path d="m112 80 11 1-4 2-5-.3Z" fill="#e1e8d6"/>
-                        <path d="m116 89 8-2-1 3-7 1Z" fill="#23352d"/>
-                        <path d="m8 77 11 .3-3 2.7-8-.7Z" fill="#975d52"/>
-                        <g class="case-brake-light">
-                          <path d="m8 77 11 .3-3 2.7-8-.7Z" fill="#ffac87"/>
-                          <path d="m4.5 77-3.5-.6m3.2 3.2-2.8.6" stroke="#e7a088" stroke-width="1.2"/>
-                        </g>
-                      </g>
-                      <g transform="translate(29 94)"><use class="case-car-rim" href="#case-car-wheel"/></g>
-                      <g transform="translate(100 94)"><use class="case-car-rim" href="#case-car-wheel"/></g>
-                    </g>
-                    <g transform="translate(150 102)">
-                      <path d="M0-54V0h155" stroke="#516057"/>
-                      <path d="M0-43h155M0-22h155" stroke="#2d3c34" stroke-dasharray="2 5"/>
-                      <use href="#case-brake-trace" stroke="#815a4d" stroke-width="1.5"/>
-                      <g clip-path="url(#case-auto-window)">
-                        <use href="#case-brake-trace" stroke="#efaa91" stroke-width="2.3"/>
-                      </g>
-                    </g>
-                  </g>
-                  <g class="case-instrument-label">
-                    <text x="148" y="35">|aₓ| [g]</text>
-                    <text x="305" y="122" text-anchor="end">Time →</text>
-                  </g>
-                </svg>
+              <div class="case-copy" id="braking" tabindex="-1">
+                <div class="case-story">
+                  <p class="eyebrow">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                      <path d="M6 22H3v-6l4-1 4-5h9l5 5 4 1v6h-3M12 22h8M7 15h18m-9-5v5"/>
+                      <circle cx="9" cy="22" r="3"/><circle cx="23" cy="22" r="3"/>
+                    </svg>
+                    <span>01</span> Automotive
+                  </p>
+                  <h3 id="braking-title">Harsh braking</h3>
+                  <p>Verify hard-stop alerts without a road test.</p>
+                </div>
               </div>
-              <div class="case-copy">
-                <p class="eyebrow case-sector">Automotive</p>
-                <h3 id="braking-title">Harsh brake detection</h3>
-                <ul>
-                  <li>Feed a simulated hard stop to the telematics board’s accelerometer interface.</li>
-                  <li>Check when the firmware flags a harsh brake.</li>
-                  <li>Replay gentler stops to check for false alarms.</li>
-                </ul>
-              </div>
+              <figure class="case-media">
+                <a href="./assets/scenarios/braking.mp4" aria-label="Play the harsh braking simulation">
+                  <img src="./assets/scenarios/braking.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A simulated car brakes and the telematics board detects the drop in acceleration.">
+                </a>
+              </figure>
             </article>
+
             <article class="use-case" aria-labelledby="wearable-title">
-              <div class="case-art">
-                <svg class="case-visual case-visual--wear" viewBox="0 0 320 150" role="img" aria-labelledby="case-wear-title">
-                  <title id="case-wear-title">A smartwatch changes from walking to running as the simulated step signal becomes more frequent.</title>
-                  <defs>
-                    <path id="case-gait-trace" d="M0 0q4 0 6-3l4-11q2-5 4 1l4 12q1 3 4 1h4q4 0 6-3l4-11q2-5 4 1l4 12q1 3 4 1h4q4 0 6-3l4-11q2-5 4 1l4 12q1 3 4 1h3q2 0 3-4l3-18q1-4 2 0l3 18q1 4 3 4t3-4l3-18q1-4 2 0l3 18q1 4 3 4t3-4l3-18q1-4 2 0l3 18q1 4 3 4t3-4l3-18q1-4 2 0l3 18q1 4 3 4t3-4l3-18q1-4 2 0l3 18q1 4 3 4h8"/>
-                    <clipPath id="case-wear-window"><rect class="case-trace-window" x="0" y="-50" width="155" height="56"/></clipPath>
-                  </defs>
-                  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-                    <path d="m48 42 3-24q1-6 7-6h17q6 0 7 6l3 24m-37 68 3 22q1 6 7 6h17q6 0 7-6l3-22" fill="#23332f" stroke="#637b71" stroke-width="1.5"/>
-                    <path d="M62 20h9m-9 6h9m-9 101h9m-9 5h9" stroke="#4b6258"/>
-                    <rect x="99" y="57" width="5" height="13" rx="2" fill="#52655c" stroke="#93a89b"/>
-                    <rect x="32" y="33" width="68" height="84" rx="19" fill="#40564a" stroke="#acbdaf" stroke-width="1.7"/>
-                    <rect x="36.5" y="37.5" width="59" height="75" rx="15" fill="#111b17" stroke="#729083"/>
-                    <path d="M54 45h24" stroke="#435b4e" stroke-width="1.5"/>
-                    <g class="case-watch-walk" stroke="#a1cfc2" stroke-width="2.7">
-                      <circle cx="68" cy="57" r="2.6" fill="#a1cfc2" stroke="none"/>
-                      <path d="m67 64-4 10 8 6 2 8m-10-14-3 10-5 5m10-23-6 6-4 1m11-9 4 5 6 2"/>
-                    </g>
-                    <g class="case-watch-run" stroke="#9acfe3" stroke-width="2.7">
-                      <circle cx="73" cy="57" r="2.6" fill="#9acfe3" stroke="none"/>
-                      <path d="m70 63-9 11 9 4 3 9m-12-13-8 8-6-1m21-16-7-2-5 5m13-4 4 7 7-3"/>
-                    </g>
-                    <g transform="translate(150 96)">
-                      <path d="M0-48v51h155" stroke="#516057"/>
-                      <path d="M0-25h155M0-12h155" stroke="#2d3c34" stroke-dasharray="2 5"/>
-                      <path d="M76-44v50" stroke="#45574d" stroke-dasharray="2 4"/>
-                      <use href="#case-gait-trace" stroke="#4c7181" stroke-width="1.5"/>
-                      <g clip-path="url(#case-wear-window)">
-                        <use href="#case-gait-trace" stroke="#9acfe3" stroke-width="1.85"/>
-                      </g>
-                    </g>
-                  </g>
-                  <g class="case-instrument-label">
-                    <text x="148" y="35">Step signal</text>
-                    <text x="151" y="122">Walk</text><text x="230" y="122">Run</text>
-                    <g text-anchor="middle" font-weight="600">
-                      <text class="case-watch-walk" x="66" y="102" fill="#a1cfc2">WALK</text>
-                      <text class="case-watch-run" x="66" y="102" fill="#9acfe3">RUN</text>
-                    </g>
-                  </g>
-                </svg>
+              <div class="case-copy" id="watch" tabindex="-1">
+                <div class="case-story">
+                  <p class="eyebrow">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                      <rect x="6" y="7" width="20" height="18" rx="5"/>
+                      <path d="M10 7l1-5h10l1 5M10 25l1 5h10l1-5M10 17h3l2-5 3 8 2-5h2m6-3v4"/>
+                    </svg>
+                    <span>02</span> Wearables
+                  </p>
+                  <h3 id="wearable-title">Walking and running</h3>
+                  <p>Test activity recognition without wearing the watch.</p>
+                </div>
               </div>
-              <div class="case-copy">
-                <p class="eyebrow case-sector">Wearables</p>
-                <h3 id="wearable-title">Walking and running</h3>
-                <ul>
-                  <li>Feed a smartwatch the wrist motion of a walk that turns into a run.</li>
-                  <li>Vary the cadence and check when the watch recognizes the transition.</li>
-                  <li>Compare its step count with the simulated steps.</li>
-                </ul>
-              </div>
+              <figure class="case-media">
+                <a href="./assets/scenarios/watch.mp4" aria-label="Play the walking and running simulation">
+                  <img src="./assets/scenarios/watch.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A stationary smartwatch changes from walking to running as simulated wrist motion speeds up.">
+                </a>
+              </figure>
             </article>
+
             <article class="use-case" aria-labelledby="drone-title">
-              <div class="case-art">
-                <svg class="case-visual case-drone" viewBox="0 0 320 150" role="img" aria-labelledby="case-drone-title" focusable="false" xmlns="http://www.w3.org/2000/svg">
-                  <title id="case-drone-title">Two simulated drones send sensor readings to their flight controllers and respond to the returning motor commands.</title>
-                  <defs>
-                    <g id="case-drone-quad" stroke-linecap="round" stroke-linejoin="round">
-                      <g fill="#1b3029" stroke="currentColor" stroke-width="1.25">
-                        <path d="m-5-1-11-7 2-2L0-3l14-7 2 2L6-1l12 8-2 2L0 3l-16 6-2-2z"/>
-                        <g fill="#11201a">
-                          <ellipse cx="-17" cy="-9" rx="11" ry="4.3"/>
-                          <ellipse cx="17" cy="-9" rx="11" ry="4.3"/>
-                          <ellipse cx="-18" cy="8" rx="11.8" ry="4.7"/>
-                          <ellipse cx="18" cy="8" rx="11.8" ry="4.7"/>
-                        </g>
-                        <path d="m-24-10 14 2m20 0 14-2m-50 19 15-2m22 0 15 2"/>
-                      </g>
-                      <path d="m-8-3 4-4 8 1 5 4-1 5-9 4-7-5z" fill="currentColor"/>
-                      <path d="m-2 0 4-2 4 2-4 2z" fill="#20332c"/>
-                      <path d="m-5 6-1 4m12-5 1 4" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                    </g>
-                  </defs>
-                  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-                    <path d="m12 93 76-34 52 25-76 35z" fill="#17231e" stroke="#405348"/>
-                    <path d="m30 101 76-33m-59 41 76-33M31 84l53 26M50 76l53 26M69 68l53 26" stroke="#2a3f34" stroke-width=".8"/>
-                    <ellipse cx="55" cy="97" rx="15" ry="3" fill="#0e1714"/>
-                    <ellipse cx="98" cy="78" rx="11" ry="2.5" fill="#0e1714"/>
-                    <path d="M54 80v12m44-39v20" stroke="#658572" stroke-dasharray="1 4"/>
-                  </g>
-                  <g transform="translate(98 44) scale(.82)">
-                    <g class="case-drone-far" color="#8bb7ad"><use href="#case-drone-quad"/></g>
-                  </g>
-                  <g transform="translate(54 74)">
-                    <g class="case-drone-near" color="#c3dfac"><use href="#case-drone-quad"/></g>
-                  </g>
-                  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25">
-                    <g stroke="#8fbdca">
-                      <path d="M136 63h8l7-9h84m-5-3.5 5 3.5-5 3.5"/>
-                    </g>
-                    <g stroke="#c2cea0">
-                      <path d="M236 91h-83l-7 9h-12m5-3.5-5 3.5 5 3.5"/>
-                    </g>
-                  </g>
-                  <circle class="case-drone-sample" cx="154" cy="54" r="2.5" fill="#b5dbe4"/>
-                  <circle class="case-drone-command" cx="229" cy="91" r="2.5" fill="#d8e9ad"/>
-                  <g stroke-linejoin="round" stroke-linecap="round">
-                    <rect x="247" y="46" width="53" height="59" rx="5" fill="#101914" stroke="#405248"/>
-                    <rect x="242" y="41" width="53" height="59" rx="5" fill="#22382d" stroke="#73917b"/>
-                    <path d="M237 51h5m-5 5h5m-5 30h5m-5 5h5m53-38h4m-4 5h4m-4 26h4m-4 5h4" stroke="#b1c1ac" stroke-width="2"/>
-                    <g fill="none" stroke="#6d967e" stroke-width="1">
-                      <path d="M248 55h8l8 9m-16 22h8l8-9m12-11 6-6h7m-14 15 7 7h7"/>
-                      <path d="M262 60v4m5-4v4m5-4v4m5-4v4m-15 14v4m5-4v4m5-4v4m5-4v4"/>
-                    </g>
-                    <rect x="259" y="64" width="21" height="14" rx="1.8" fill="#13221b" stroke="#a4bca9"/>
-                    <circle cx="247" cy="46" r="1.25" fill="#a1b697"/><circle cx="290" cy="95" r="1.25" fill="#a1b697"/>
-                  </g>
-                  <g class="case-drone-labels" text-anchor="middle">
-                    <text x="192" y="45" fill="#a6ced8">Sensors</text>
-                    <text x="189" y="108" fill="#c3cfa3">Actuators</text>
-                    <text x="75" y="136">Shared airspace</text>
-                    <text x="270" y="136">Controllers</text>
-                  </g>
-                </svg>
+              <div class="case-copy" id="flight" tabindex="-1">
+                <div class="case-story">
+                  <p class="eyebrow">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                      <rect x="12" y="12" width="8" height="8" rx="2"/>
+                      <path d="m6 7 6 6m8 0 6-6M6 25l6-6m8 0 6 6M2 7h8m12 0h8M2 25h8m12 0h8M6 5v4m20-4v4M6 23v4m20-4v4"/>
+                    </svg>
+                    <span>03</span> Flight control
+                  </p>
+                  <h3 id="drone-title">Single-drone flight</h3>
+                  <p>Check flight stability without putting a drone in the air.</p>
+                </div>
               </div>
-              <div class="case-copy">
-                <p class="eyebrow case-sector">Flight control</p>
-                <h3 id="drone-title">Multi-drone simulation</h3>
-                <ul>
-                  <li>Fly two simulated drones in the same virtual airspace.</li>
-                  <li>Send each flight controller its own IMU and position readings.</li>
-                  <li>Feed motor commands back into the model to update each drone’s flight.</li>
-                </ul>
+              <figure class="case-media">
+                <a href="./assets/scenarios/flight.mp4" aria-label="Play the single-drone flight simulation">
+                  <img src="./assets/scenarios/flight.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Sensor data flows to a flight controller. ActuSens returns its motor commands to the simulator.">
+                </a>
+              </figure>
+            </article>
+
+            <article class="use-case" aria-labelledby="swarm-title">
+              <div class="case-copy" id="swarm" tabindex="-1">
+                <div class="case-story">
+                  <p class="eyebrow">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                      <path d="M10 6h12m-9-2v4m6-4v4M2 15h10m-8-2v4m6-4v4m10-2h10m-8-2v4m6-4v4M7 17l6 6m12-6-6 6M16 8v14"/>
+                      <rect x="12" y="22" width="8" height="6" rx="1"/>
+                    </svg>
+                    <span>04</span> Drone swarm
+                  </p>
+                  <h3 id="swarm-title">Cooperative lift</h3>
+                  <p>Test how multiple drones work together in one simulation.</p>
+                </div>
               </div>
+              <figure class="case-media">
+                <a href="./assets/scenarios/swarm.mp4" aria-label="Play the drone swarm simulation">
+                  <img src="./assets/scenarios/swarm.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Simulated drones lift a shared load while each flight controller receives its own sensor readings.">
+                </a>
+              </figure>
             </article>
           </div>
+
+          <template id="case-player">
+            <div class="case-screen"><video muted loop playsinline preload="none"></video></div>
+            <div class="case-controls">
+              <button type="button" class="case-play" aria-label="Play simulation" title="Play">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path class="play-glyph" d="M5 3l12 7-12 7Z"/>
+                  <path class="pause-glyph" d="M4 3h4v14H4zM12 3h4v14h-4z"/>
+                </svg>
+              </button>
+              <button type="button" class="case-expand" aria-label="Enter fullscreen" title="Enter fullscreen">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path class="enter-glyph" d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/>
+                  <path class="exit-glyph" d="M2 7h5V2m6 0v5h5m0 6h-5v5m-6 0v-5H2"/>
+                </svg>
+              </button>
+            </div>
+          </template>
         </section>
 
-        <section class="hardware-gallery" id="hardware" aria-labelledby="hardware-title">
-          <h2 class="section-title" id="hardware-title">SignumLoop hardware</h2>
-          <div class="hardware-grid">
-            <figure class="hardware-card">
-              <img src="./assets/kraken-ip-ethernet-perspective.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Black Kraken IP enclosure with an Ethernet jack beside a USB-C port.">
-              <figcaption><strong>Kraken IP</strong><span>Ethernet and USB</span></figcaption>
-            </figure>
-			<figure class="hardware-card">
-              <img src="./assets/prism-rev2-usb-perspective.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Opposite end of Prism Rev2 with a USB-C port between the reset and boot buttons.">
-              <figcaption><strong>Prism</strong><span>USB</span></figcaption>
-            </figure>
-            <figure class="hardware-card">
-              <img src="./assets/prism-rev2-sensor-perspective.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Three white sensor connectors along the end of the Prism Rev2 enclosure.">
-              <figcaption><strong>Sensor Ports</strong><span>I²C, SPI, and UART sensor interfaces.</span></figcaption>
-            </figure>
+        <section class="contact-section" id="contact" aria-labelledby="contact-title">
+          <div>
+            <p class="eyebrow"><span class="launch-indicator" aria-hidden="true"></span>Platform in development</p>
+            <h2 class="section-title" id="contact-title">What would you like to test?</h2>
+            <p>Tell us about your board, its sensors and the motion you want to simulate.</p>
           </div>
-        </section>
-
-        <section class="contact-section" aria-labelledby="contact-title">
-          <div><p class="eyebrow">LET’S BUILD WHAT’S NEXT</p><h2 id="contact-title">Have a system to put to the test?</h2><p>We’d love to hear what you’re working on.</p></div>
-          <div class="contact-details"><a class="email-link" href="mailto:admin@signumloop.com">admin@signumloop.com</a><button class="copy-email" type="button" aria-label="Copy email address" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h2"/></svg></button><span class="copy-status" role="status" aria-live="polite"></span></div>
+          <div class="contact-details">
+            <a class="email-link" href="mailto:admin@signumloop.com?subject=SignumLoop%20test%20scenario">admin@signumloop.com
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+            </a>
+            <button class="copy-email" type="button" aria-label="Copy email address" title="Copy email address" hidden>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h2"/></svg>
+            </button>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
         </section>
       </main>
 
-      <footer class="site-footer"><span>© <span id="year">2026</span> SignumLoop Inc.</span><span class="footer-message">Real hardware. Simulated worlds.</span><span>Ontario, Canada</span></footer>
+      <footer class="site-footer">
+        <span>© <span id="year">2026</span> SignumLoop Inc.</span>
+        <a href="#top">Back to top <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a>
+      </footer>
     </div>
   </body>
 </html>

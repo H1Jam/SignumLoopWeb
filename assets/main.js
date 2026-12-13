@@ -4,14 +4,58 @@
 
   document.querySelector("#year").textContent = new Date().getFullYear();
 
+  // The hardware viewer is manual. Keep the picture and caption in sync.
+  const product = document.querySelector(".product");
+  const pictures = Array.from(product.querySelectorAll(".product-image"));
+  const captions = product.querySelector(".product-names").children;
+  let currentView = 0;
+
+  function changeView(delta) {
+    currentView = (currentView + delta + pictures.length) % pictures.length;
+    pictures.forEach((picture, index) => {
+      if (index === currentView) picture.removeAttribute("aria-hidden");
+      else picture.setAttribute("aria-hidden", "true");
+      captions[index].hidden = index !== currentView;
+    });
+  }
+  product.querySelector(".view-prev").addEventListener("click", () => changeView(-1));
+  product.querySelector(".view-next").addEventListener("click", () => changeView(1));
+  product.querySelector(".product-controls").hidden = false;
+  product.addEventListener("keydown", event => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      changeView(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+
+  // A horizontal swipe changes the view. Leave vertical scrolling and zoom to the browser.
+  const stage = product.querySelector(".product-stage");
+  let swipeX;
+  stage.addEventListener("pointerdown", event => {
+    if (event.pointerType === "touch" && event.isPrimary) swipeX = event.clientX;
+  });
+  stage.addEventListener("pointercancel", () => { swipeX = undefined; });
+  stage.addEventListener("pointerup", event => {
+    if (swipeX === undefined || !event.isPrimary) return;
+    const offset = event.clientX - swipeX;
+    swipeX = undefined;
+    if (Math.abs(offset) > 45) changeView(offset < 0 ? 1 : -1);
+  });
+
   const diagram = document.querySelector(".signal-figure");
+  const feedback = diagram.querySelector(".feedback-toggle");
+  diagram.querySelector(".diagram-controls").hidden = false;
+  feedback.addEventListener("click", () => {
+    const show = feedback.getAttribute("aria-checked") !== "true";
+    feedback.setAttribute("aria-checked", String(show));
+    diagram.classList.toggle("sensor-only", !show);
+    diagram.querySelector(".stage-capture").setAttribute("aria-hidden", String(!show));
+  });
   const motionButton = diagram.querySelector(".motion-toggle");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const drawOrientation = createOrientationRenderer(diagram.querySelector(".motion-axes"));
-  const cases = document.querySelectorAll(".use-case");
-  const caseButton = document.querySelector(".case-playback");
   const canObserve = "IntersectionObserver" in window;
-  const visibleCases = new Set(canObserve ? [] : cases);
   const frameInterval = 1000 / 30;
   let diagramVisible = !canObserve;
   let frameRequest = null;
@@ -33,9 +77,6 @@
 
   function updatePlayback() {
     const motionAllowed = !document.hidden && !reduceMotion.matches;
-    caseButton.hidden = reduceMotion.matches;
-    const casesEnabled = motionAllowed && !caseButton.hasAttribute("data-paused");
-    cases.forEach(card => card.classList.toggle("is-playing", casesEnabled && visibleCases.has(card)));
     const playing = diagramVisible && motionAllowed && !diagram.hasAttribute("data-paused");
     diagram.classList.toggle("is-playing", playing);
     if (playing && frameRequest === null) {
@@ -55,36 +96,21 @@
     updatePlayback();
   });
 
-  caseButton.addEventListener("click", () => {
-    const paused = caseButton.toggleAttribute("data-paused");
-    caseButton.querySelector("span").textContent = paused ? "Resume animations" : "Pause animations";
-    updatePlayback();
-  });
-
   if (canObserve) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.target === diagram) diagramVisible = entry.isIntersecting;
-        else {
-          const card = entry.target.closest(".use-case");
-          if (entry.isIntersecting) visibleCases.add(card);
-          else visibleCases.delete(card);
-        }
-      }
+    const observer = new IntersectionObserver(([entry]) => {
+      diagramVisible = entry.isIntersecting;
       updatePlayback();
     });
     observer.observe(diagram);
-    cases.forEach(card => observer.observe(card.querySelector(".case-art")));
   }
   document.addEventListener("visibilitychange", updatePlayback);
   reduceMotion.addEventListener("change", updatePlayback);
   diagram.classList.add("motion-ready");
-  document.querySelector(".use-cases").classList.add("motion-ready");
   motionButton.hidden = false;
   drawOrientation(0);
   updatePlayback();
 
-  const email = "admin@signumloop.com";
+  const email = document.querySelector(".email-link").textContent.trim();
   const copyButton = document.querySelector(".copy-email");
   const copyStatus = document.querySelector(".copy-status");
   let statusTimeout;
