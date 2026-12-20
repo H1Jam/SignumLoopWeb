@@ -29,142 +29,90 @@
   });
   compact.addEventListener("change", () => showMenu(false));
 
-  // A fixed input for the first three builds, then two independent checks on build 03.
-  const results = [
-    {
-      build: "01", label: "Baseline", input: "100-step walk", count: 87,
-      message: "The watch counted 87 of 100 steps. I’ll adjust the algorithm and replay the same walk."
-    },
-    {
-      build: "02", label: "Retest", input: "100-step walk", count: 96,
-      message: "The watch counted 96 of 100 steps. I’ll refine the algorithm and repeat the test."
-    },
-    {
-      build: "03", label: "Retest", input: "100-step walk", count: 100,
-      message: "The watch counted all 100 steps. I’ll try a slower walk with the same firmware."
-    },
-    {
-      build: "03", label: "Slower walk", input: "50-step walk", count: 50,
-      message: "The watch counted all 50 steps. I’ll check that it counts zero at rest."
-    },
-    {
-      build: "03", label: "At rest", input: "No motion", count: 0,
-      message: "Zero steps at rest. Both walks and the rest test passed. Build 03 is ready for review."
-    }
-  ];
+  // Simulated agent feedback. The times are from the recording shown in the film.
   const bench = document.querySelector(".bench");
-  const watch = bench.querySelector("#watch-face");
-  const play = bench.querySelector(".bench-play");
-  const steps = bench.querySelector(".bench-steps");
-  const trace = bench.querySelector(".trace-path");
-  const pulse = bench.querySelector(".trace-light");
+  const verdict = bench.querySelector("#bench-verdict");
+  const output = bench.querySelector(".bench-output");
+  const icon = output.querySelector("path");
+  const action = bench.querySelector(".bench-play");
+  const actionText = action.querySelector("span");
+  const sweep = bench.querySelector("#played-motion rect");
+  const events = [...bench.querySelectorAll("figcaption span")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const last = results.length - 1;
-  let position = 0;
-  let running = false;
-  let timeout;
-  let userStarted = false;
-  let stageStarted = 0;
-  const duration = 3900;
-  bench.style.setProperty("--stage-time", duration + "ms");
-  let remaining = duration;
+  const times = [620, 2150, 3680, 5220];
+  const duration = 5750;
+  const original = verdict.textContent;
+  const originalIcon = icon.getAttribute("d");
+  const replayIcon = action.querySelector("path").getAttribute("d");
+  let frame = 0;
+  let elapsed = 0;
+  let start;
+  let previousEvent = -1;
+  let playing = false;
 
-  function watchImage(result) {
-    return "./assets/agent/watch-" + result.count + ".webp";
+  function setAction(text, path = replayIcon) {
+    actionText.textContent = text;
+    action.querySelector("path").setAttribute("d", path);
   }
 
-  // The trace is a diagram. It illustrates repeated samples and a change in cadence.
-  function plot(result) {
-    let d = "";
-    const cycles = result.count === 50 ? 3.4 : 5.6;
-    for (let x = 0; x <= 220; x++) {
-      const a = x / 220 * 2 * Math.PI * cycles;
-      const signal = 15 * Math.sin(a) + 6 * Math.sin(a * 2 + .2) + 5 * Math.sin(a * 3 - .9);
-      const y = result.count ? 33 - signal * (1 + .12 * Math.cos(.43 * a)) : 33;
-      d += (x ? "L" : "M") + x + " " + y.toFixed(2);
+  function compare(passed) {
+    cancelAnimationFrame(frame);
+    playing = false;
+    previousEvent = -1;
+    elapsed = 0;
+    bench.dataset.state = passed ? "passed" : "original";
+    icon.setAttribute("d", passed ? "M6.5 10l2.5 2.6 4.7-5.4" : originalIcon);
+    output.querySelector("span").textContent = passed ? "3 shots counted" : "4 shots counted";
+    verdict.textContent = passed
+      ? "I replayed the same recording. The updated tracker counted all three shots and ignored the bump."
+      : original;
+    sweep.setAttribute("width", "460");
+    events.forEach(event => event.classList.remove("pending"));
+    setAction(passed ? "Show original" : "Test the fix");
+  }
+
+  function draw(now) {
+    elapsed = Math.max(0, now - start);
+    if (elapsed >= duration) return compare(true);
+    sweep.setAttribute("width", 460 * elapsed / duration);
+    const index = times.filter(time => time <= elapsed).length;
+    if (index !== previousEvent) {
+      previousEvent = index;
+      events.forEach((event, i) => event.classList.toggle("pending", i >= index));
+      const count = Math.min(index, 3);
+      output.querySelector("span").textContent = count + (count === 1 ? " shot" : " shots") + " counted";
     }
-    trace.setAttribute("d", d);
-    pulse.setAttribute("d", d);
+    frame = requestAnimationFrame(draw);
   }
-  function controls() {
-    bench.toggleAttribute("data-playing", running);
-    bench.toggleAttribute("data-ended", position === last);
-    play.querySelector("span").textContent = position === last ? "Replay demo"
-      : reduced.matches ? "Next agent action"
-      : running ? "Pause demo" : userStarted ? "Resume demo" : "Watch the agent work";
-  }
-  function showResult(index) {
-    position = index;
-    remaining = duration;
-    const result = results[index];
-    watch.src = watchImage(result);
-    watch.alt = "Smartwatch showing " + result.count + " steps";
-    bench.querySelector("#walk-name").textContent = result.input;
-    bench.querySelector("#bench-build").textContent = "Build " + result.build + " · " + result.label;
-    bench.querySelector("#bench-verdict").textContent = result.message;
-    plot(result);
-    Array.from(steps.children).forEach((button, i) => {
-      button.toggleAttribute("data-past", i < position);
-      if (i === position) button.setAttribute("aria-current", "step");
-      else button.removeAttribute("aria-current");
-    });
-    controls();
-  }
+
   function pause() {
-    if (!running) return;
-    clearTimeout(timeout);
-    remaining = Math.max(100, remaining - (performance.now() - stageStarted));
-    running = false;
-    controls();
+    if (!playing) return;
+    cancelAnimationFrame(frame);
+    playing = false;
+    setAction("Resume test", "M6 4l9 6-9 6Z");
   }
-  function run() {
-    bench.style.setProperty("--stage-delay", (remaining - duration) + "ms");
-    stageStarted = performance.now();
-    running = true;
-    controls();
-    timeout = setTimeout(() => {
-      if (position === last - 1) running = false;
-      showResult(position + 1);
-      if (running) run();
-    }, remaining);
-  }
-  for (const [index, result] of results.entries()) {
-    const step = document.createElement("button");
-    step.type = "button";
-    step.title = "Run " + (index + 1) + " of " + results.length + ", build " + result.build +
-      ", " + result.input + ", " + result.count + " steps counted";
-    step.setAttribute("aria-label", step.title);
-    step.addEventListener("click", () => {
-      pause();
-      userStarted = index !== 0;
-      showResult(index);
-    });
-    steps.append(step);
-  }
-  play.addEventListener("click", () => {
-    if (running) return pause();
-    userStarted = true;
-    if (reduced.matches) {
-      showResult((position + 1) % results.length);
-      return;
-    }
-    if (position === last) showResult(0);
-    run();
+
+  action.hidden = false;
+  action.addEventListener("click", () => {
+    if (playing) return pause();
+    if (bench.dataset.state === "passed") return compare(false);
+    if (reduced.matches) return compare(true);
+    bench.dataset.state = "testing";
+    verdict.textContent = "I’ve updated the firmware. I’m replaying the three shots and the bump on the tracker.";
+    icon.setAttribute("d", "M10 5v5l3 2");
+    setAction("Pause test", "M7 4v12M13 4v12");
+    playing = true;
+    start = performance.now() - elapsed;
+    draw(performance.now());
   });
-  showResult(0);
-  bench.querySelector(".bench-controls").hidden = false;
-  reduced.addEventListener("change", () => { pause(); controls(); });
+  reduced.addEventListener("change", () => {
+    if (reduced.matches && bench.dataset.state === "testing") compare(true);
+  });
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
   window.addEventListener("pagehide", pause);
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) pause();
-        else if (!bench.hasAttribute("data-loaded")) {
-          bench.toggleAttribute("data-loaded", true);
-          results.slice(1).forEach(item => { new Image().src = watchImage(item); });
-        }
-      }
+      if (!entries[0].isIntersecting) pause();
     });
     observer.observe(bench);
   }
